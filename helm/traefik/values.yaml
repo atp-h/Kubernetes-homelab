@@ -1,0 +1,8 @@
+# Traefik for the homelab k3s cluster.
+# Install / upgrade:
+#   helm upgrade --install traefik traefik/traefik --version 39.0.7 -n traefik --create-namespace -f values.yaml
+
+# Dashboard route on the internal "traefik" entrypoint (not exposed by the LoadBalancer)
+ingressRoute:
+  dashboard:
+    enabled: true

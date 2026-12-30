@@ -1,0 +1,15 @@
+# cert-manager for the homelab k3s cluster.
+# Install / upgrade (the release is in "default", the pods run in "cert-manager"):
+#   helm upgrade --install cert-manager jetstack/cert-manager --version v1.20.1 -n default -f values.yaml
+
+# Namespace for the cert-manager resources. It must exist before installing.
+namespace: cert-manager
+
+global:
+  leaderElection:
+    # Chart default is kube-system
+    namespace: cert-manager
+
+# Install the CRDs with the chart
+crds:
+  enabled: true

@@ -1,0 +1,41 @@
+# Argo CD for the homelab k3s cluster.
+# Install / upgrade:
+#   helm upgrade --install argocd argo/argo-cd --version 10.20.14 -n argocd --create-namespace -f values.yaml
+# UI: kubectl -n argocd port-forward svc/argocd-server 8080:443  ->  https://localhost:8080 (user admin)
+
+configs:
+  params:
+    # Poll Git every ~2-3 min (default); no webhook needed because the cluster is not reachable from GitHub
+    timeout.reconciliation: 120s
+
+# Local admin login only; no SSO
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
+
+controller:
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+repoServer:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+
+server:
+  resources:
+    requests: { cpu: 25m, memory: 64Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+applicationSet:
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { cpu: 200m, memory: 128Mi }
+
+redis:
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { cpu: 200m, memory: 128Mi }
