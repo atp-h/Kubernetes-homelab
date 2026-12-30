@@ -35,14 +35,13 @@ To upgrade, read the cert-manager release notes, change `--version` above (and i
 
 ## Let's Encrypt issuer
 
-The `letsencrypt-cloudflare` ClusterIssuer proves ownership of `tuanpham.nl` with a DNS record created through the Cloudflare API (DNS-01). It is not part of the Helm chart. Its manifest is in the [`spin-app`](https://github.com/atp-h/spin-app) repo.
+The `letsencrypt-cloudflare` ClusterIssuer proves ownership of `tuanpham.nl` with a DNS record created through the Cloudflare API (DNS-01). It is not part of the Helm chart. Its manifest is [`cluster-issuer.yaml`](cluster-issuer.yaml) (this folder).
 
 The Cloudflare API token needs *Zone → DNS → Edit* on `tuanpham.nl`. Do not commit it to Git.
 
 ```bash
 kubectl -n cert-manager create secret generic cloudflare-api-token --from-literal=api-token='<TOKEN>'
-# from a checkout of spin-app
-ACME_EMAIL='<your email>' envsubst < k8s/bootstrap/cluster-issuer.yaml | kubectl apply -f -
+ACME_EMAIL='<your email>' envsubst < cluster-issuer.yaml | kubectl apply -f -
 kubectl get clusterissuer letsencrypt-cloudflare     # READY True
 ```
 

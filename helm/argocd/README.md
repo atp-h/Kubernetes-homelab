@@ -65,22 +65,18 @@ Optional CLI: `argocd login localhost:8080 --username admin --insecure`.
 
 ## Applications
 
-Applications are defined in the repo they deploy, not here:
-
-| Application | Repo / path | Bootstrap file |
-|-------------|-------------|----------------|
-| `spin-app` | `github.com/atp-h/spin-app` → `k8s/app` (branch `main`) | `spin-app/k8s/bootstrap/argocd-application.yaml` |
+Applications are defined in the repo they deploy, not here.
 
 Add one with `kubectl apply -f <application.yaml>`. Public repos need no credentials; for a private repo, add it under *Settings → Repositories* first.
 
 Useful commands:
 ```bash
 kubectl -n argocd get applications                       # SYNC / HEALTH status
-kubectl -n argocd describe application spin-app          # events and sync errors
-kubectl -n argocd annotate application spin-app argocd.argoproj.io/refresh=hard --overwrite   # re-check Git now
+kubectl -n argocd describe application <name>            # events and sync errors
+kubectl -n argocd annotate application <name> argocd.argoproj.io/refresh=hard --overwrite   # re-check Git now
 ```
 
-`spin-app` uses automated sync with **prune** (resources removed from Git are deleted) and **self-heal** (manual `kubectl` edits are reverted). Make changes in Git, not with `kubectl edit`.
+With automated sync, **prune** deletes resources that were removed from Git and **self-heal** reverts manual `kubectl` edits. Make changes in Git, not with `kubectl edit`.
 
 ## Troubleshooting
 
@@ -100,4 +96,4 @@ kubectl delete namespace argocd
 kubectl get crd -o name | grep argoproj.io | xargs kubectl delete   # CRDs are kept by Helm
 ```
 
-Removing Argo CD does **not** remove the apps it deployed. Deleting an *Application* that has the resources finalizer does remove them, except for resources marked `Delete=false`; for spin-app those are the namespace and the database volume.
+Removing Argo CD does **not** remove the apps it deployed. Deleting an *Application* that has the resources finalizer does remove them, except for resources marked `Delete=false`.
